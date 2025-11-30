@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTOFOLIO DIGITAL: Instrumen Kinerja Berbahasa Siswa</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CSS ringan agar tampilan rapi */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f2f6ff;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 10px 12px;
+            border: none;
+            background: #4a6cf7;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #3650c4; }
+
+        .hidden { display: none; }
+
+        nav button {
+            margin-right: 10px;
+        }
+
+        #uploadForm {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        #karyaList {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PORTOFOLIO DIGITAL</h1>
+    <h3>Instrumen Kinerja Berbahasa Siswa</h3>
+</header>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection">
+    <button id="loginBtn">Login dengan Google</button>
+</div>
+
+<!-- MAIN APP AFTER LOGIN -->
+<div id="appSection" class="hidden">
+
+    <h3>Halo, <span id="studentName"></span>!</h3>
+
+    <!-- MENU KATEGORI KINERJA -->
+    <nav>
+        <button onclick="selectKategori('menyimak')">Menyimak</button>
+        <button onclick="selectKategori('membaca')">Membaca</button>
+        <button onclick="selectKategori('menulis')">Menulis</button>
+        <button onclick="selectKategori('berbicara')">Berbicara</button>
+    </nav>
+
+    <h4 id="kategoriTitle">Silakan pilih kategori kinerja</h4>
+
+    <!-- UPLOAD SECTION -->
+    <div id="uploadForm" class="hidden">
+        <h3>Upload Karya</h3>
+
+        <label>Upload Gambar / PDF / Audio:</label><br>
+        <input type="file" id="fileInput"><br><br>
+
+        <label>Link YouTube atau TikTok:</label><br>
+        <input type="text" id="linkInput" placeholder="Tempelkan link di sini"><br><br>
+
+        <button id="uploadBtn">Unggah Karya</button>
+    </div>
+
+    <!-- KARYA LIST -->
+    <div id="karyaList">
+        <h3>Daftar Kinerja Saya</h3>
+        <ul id="karyaContainer"></ul>
+    </div>
+
+    <br>
+
+    <!-- RUBRIK PENILAIAN -->
+    <section id="rubrikSection" class="card hidden">
+        <h2>Rubrik Penilaian</h2>
+    
+        <h3>Menyimak</h3>
+        <ul id="rubrikMenyimak"></ul>
+    
+        <h3>Membaca</h3>
+        <ul id="rubrikMembaca"></ul>
+    
+        <h3>Menulis</h3>
+        <ul id="rubrikMenulis"></ul>
+    
+        <h3>Berbicara</h3>
+        <ul id="rubrikBerbicara"></ul>
+    </section>
+
+</div>
+
+<!-- Firebase & Script -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
+

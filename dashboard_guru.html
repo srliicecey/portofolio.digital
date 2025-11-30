@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Guru - Portofolio Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+    <h3>Dashboard Guru</h3>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <h2>Daftar Siswa</h2>
+    <div id="studentList"></div>
+</div>
+
+<!-- Modal detail karya -->
+<div id="modalKarya" style="
+    display:none; 
+    position:fixed; 
+    top:0; left:0; right:0; bottom:0; 
+    background: rgba(0,0,0,0.6); 
+    padding:40px;">
+    
+    <div style="
+        background:white; 
+        padding:20px; 
+        border-radius:10px; 
+        max-width:500px; 
+        margin:auto;">
+        
+        <h3 id="modalTitle"></h3>
+        <div id="modalContent"></div>
+
+        <h3>Nilai Rubrik</h3>
+        <select id="nilaiRubrik">
+            <option value="4">4 - Sangat Baik</option>
+            <option value="3">3 - Baik</option>
+            <option value="2">2 - Cukup</option>
+            <option value="1">1 - Perlu Bimbingan</option>
+        </select>
+
+        <button onclick="simpanNilai()">Simpan Nilai</button>
+        <button style="background:#666; margin-top:10px;" onclick="closeModal()">Tutup</button>
+    </div>
+</div>
+
+<script src="firebase-init.js"></script>
+<script src="dashboard_guru.js"></script>
+</body>
+</html>
