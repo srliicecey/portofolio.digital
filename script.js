@@ -57,3 +57,88 @@ function saveFeedback(skill) {
     output.innerHTML = `<p><strong>Feedback guru:</strong> ${feedback}</p>`;
     alert("Feedback berhasil disimpan!");
 }
+
+// Ambil nama siswa dari URL
+const urlParams = new URLSearchParams(window.location.search);
+document.getElementById("namaSiswa").textContent = urlParams.get("nama");
+
+// Tempat penyimpanan sementara
+let karya = {
+    menyimak: [],
+    membaca: [],
+    menulis: [],
+    berbicara: []
+};
+
+// Tambahkan karya ke list
+function addWork(skill) {
+    const fileInput = document.getElementById("file-" + skill);
+    const linkInput = document.getElementById("link-" + skill);
+
+    let work = {};
+
+    // Jika file diunggah
+    if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        work.fileURL = URL.createObjectURL(file);
+        work.fileType = file.type;
+    }
+
+    // Jika link diisi
+    if (linkInput.value !== "") {
+        work.link = linkInput.value;
+    }
+
+    karya[skill].push(work);
+    renderWorkList(skill);
+
+    fileInput.value = "";
+    linkInput.value = "";
+}
+
+// Render list karya ke tampilan
+function renderWorkList(skill) {
+    const container = document.getElementById("list-" + skill);
+    container.innerHTML = "";
+
+    karya[skill].forEach((item, index) => {
+        let html = `<div class="work-item">`;
+
+        // Tampilkan file
+        if (item.fileURL) {
+            if (item.fileType.startsWith("image/")) {
+                html += `<img src="${item.fileURL}" class="preview-img">`;
+            } else if (item.fileType === "application/pdf") {
+                html += `<a href="${item.fileURL}" target="_blank">Lihat PDF</a>`;
+            }
+        }
+
+        if (item.link) {
+            html += `<p>Link: <a href="${item.link}" target="_blank">${item.link}</a></p>`;
+        }
+
+        // Feedback guru untuk setiap karya
+        html += `
+            <textarea id="fb-${skill}-${index}" placeholder="Feedback guru"></textarea>
+            <button onclick="saveFeedback('${skill}', ${index})">Simpan Feedback</button>
+            <div id="fb-output-${skill}-${index}"></div>
+        `;
+
+        html += `</div>`;
+        container.innerHTML += html;
+    });
+}
+
+// Simpan feedback per karya
+function saveFeedback(skill, index) {
+    const fb = document.getElementById(`fb-${skill}-${index}`).value;
+    const out = document.getElementById(`fb-output-${skill}-${index}`);
+    out.innerHTML = `<p><strong>Feedback:</strong> ${fb}</p>`;
+    alert("Feedback tersimpan!");
+}
+
+// Simpan rubrik guru
+function saveRubrik() {
+    const text = document.getElementById("rubrikText").value;
+    alert("Rubrik berhasil disimpan!");
+}

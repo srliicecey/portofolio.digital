@@ -14,50 +14,47 @@
 </header>
 
 <section class="skills">
-    <h2>Portofolio 4 Keterampilan</h2>
 
+    <!-- TEMPLATE KETERAMPILAN -->
     <div class="skill-card">
-        <h3>Menyimak</h3>
-        <input type="file" accept="image/*,application/pdf">
-        <input type="text" placeholder="Tambahkan link">
-        <button onclick="saveData('menyimak')">Simpan</button>
-        <div id="menyimak-output"></div>
+        <h2>Menyimak</h2>
+
+        <input id="file-menyimak" type="file" accept="image/*,application/pdf">
+        <input id="link-menyimak" type="text" placeholder="Tambahkan link (opsional)">
+        <button onclick="addWork('menyimak')">Tambahkan Karya</button>
+
+        <div id="list-menyimak"></div>
     </div>
 
     <div class="skill-card">
-        <h3>Membaca</h3>
-        <input type="file" accept="image/*,application/pdf">
-        <input type="text" placeholder="Tambahkan link">
-        <button onclick="saveData('membaca')">Simpan</button>
-        <div id="membaca-output"></div>
+        <h2>Membaca</h2>
+        <input id="file-membaca" type="file" accept="image/*,application/pdf">
+        <input id="link-membaca" type="text" placeholder="Tambahkan link (opsional)">
+        <button onclick="addWork('membaca')">Tambahkan Karya</button>
+
+        <div id="list-membaca"></div>
     </div>
 
     <div class="skill-card">
-        <h3>Menulis</h3>
-        <input type="file" accept="image/*,application/pdf">
-        <input type="text" placeholder="Tambahkan link">
-        <button onclick="saveData('menulis')">Simpan</button>
-        <div id="menulis-output"></div>
+        <h2>Menulis</h2>
+        <input id="file-menulis" type="file" accept="image/*,application/pdf">
+        <input id="link-menulis" type="text" placeholder="Tambahkan link (opsional)">
+        <button onclick="addWork('menulis')">Tambahkan Karya</button>
+
+        <div id="list-menulis"></div>
     </div>
 
     <div class="skill-card">
-        <h3>Berbicara</h3>
-        <input type="file" accept="image/*,application/pdf">
-        <input type="text" placeholder="Tambahkan link">
-        <button onclick="saveData('berbicara')">Simpan</button>
-        <div id="berbicara-output"></div>
+        <h2>Berbicara</h2>
+        <input id="file-berbicara" type="file" accept="image/*,application/pdf">
+        <input id="link-berbicara" type="text" placeholder="Tambahkan link (opsional)">
+        <button onclick="addWork('berbicara')">Tambahkan Karya</button>
+
+        <div id="list-berbicara"></div>
     </div>
 
-</section>
-
-<section class="rubrik">
-    <h2>Rubrik Penilaian (Guru)</h2>
-
-    <textarea id="rubrikText" placeholder="Isi rubrik penilaian..."></textarea>
-    <button onclick="saveRubrik()">Simpan Rubrik</button>
 </section>
 
 <script src="script.js"></script>
-
 </body>
 </html>
