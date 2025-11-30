@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Siswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="student-header">
+    <img src="img/mascot.png" class="student-img">
+    <h1 id="namaSiswa"></h1>
+</header>
+
+<section class="skills">
+    <h2>Portofolio 4 Keterampilan</h2>
+
+    <div class="skill-card">
+        <h3>Menyimak</h3>
+        <input type="file" accept="image/*,application/pdf">
+        <input type="text" placeholder="Tambahkan link">
+        <button onclick="saveData('menyimak')">Simpan</button>
+        <div id="menyimak-output"></div>
+    </div>
+
+    <div class="skill-card">
+        <h3>Membaca</h3>
+        <input type="file" accept="image/*,application/pdf">
+        <input type="text" placeholder="Tambahkan link">
+        <button onclick="saveData('membaca')">Simpan</button>
+        <div id="membaca-output"></div>
+    </div>
+
+    <div class="skill-card">
+        <h3>Menulis</h3>
+        <input type="file" accept="image/*,application/pdf">
+        <input type="text" placeholder="Tambahkan link">
+        <button onclick="saveData('menulis')">Simpan</button>
+        <div id="menulis-output"></div>
+    </div>
+
+    <div class="skill-card">
+        <h3>Berbicara</h3>
+        <input type="file" accept="image/*,application/pdf">
+        <input type="text" placeholder="Tambahkan link">
+        <button onclick="saveData('berbicara')">Simpan</button>
+        <div id="berbicara-output"></div>
+    </div>
+
+</section>
+
+<section class="rubrik">
+    <h2>Rubrik Penilaian (Guru)</h2>
+
+    <textarea id="rubrikText" placeholder="Isi rubrik penilaian..."></textarea>
+    <button onclick="saveRubrik()">Simpan Rubrik</button>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>

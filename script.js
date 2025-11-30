@@ -1,48 +1,59 @@
-// ==============================
-//  Firebase Setup
-// ==============================
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { 
-    getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged 
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { 
-    getFirestore, collection, addDoc, query, where, getDocs 
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-import { 
-    getStorage, ref, uploadBytes, getDownloadURL 
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
+// Menampilkan nama siswa
+const urlParams = new URLSearchParams(window.location.search);
+document.getElementById("namaSiswa").textContent = urlParams.get("nama");
 
+// Simpan data portofolio lokal (sebelum Firebase)
+function saveData(skill) {
+    const link = document.querySelector(`[placeholder='Tambahkan link']`).value;
+    const output = document.getElementById(skill + "-output");
 
-// ==================================
-//  MASUKKAN KONFIGURASI FIREBASEMU DI SINI
-// ==================================
-const firebaseConfig = {
-    apiKey: "ISI-DARI-FIREBASE",
-    authDomain: "ISI-DARI-FIREBASE",
-    projectId: "ISI-DARI-FIREBASE",
-    storageBucket: "ISI-DARI-FIREBASE",
-    messagingSenderId: "ISI-DARI-FIREBASE",
-    appId: "ISI-DARI-FIREBASE"
-};
+    output.innerHTML = `<p>Link tersimpan: <a href="${link}" target="_blank">${link}</a></p>`;
+}
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const provider = new GoogleAuthProvider();
+// Simpan rubrik
+function saveRubrik() {
+    const rubrik = document.getElementById("rubrikText").value;
+    alert("Rubrik berhasil disimpan!");
+}
 
-const db = getFirestore(app);
-const storage = getStorage(app);
+function saveData(skill) {
+    const link = document.getElementById("link-" + skill).value;
+    const fileInput = document.getElementById("file-" + skill);
+    const output = document.getElementById(skill + "-output");
 
+    let result = "";
 
-// ==============================
-//  DOM ELEMENTS
-// ==============================
-const loginBtn = document.getElementById("loginBtn");
-const loginSection = document.getElementById("loginSection");
-const appSection = document.getElementById("appSection");
-const studentName = document.getElementById("studentName");
+    // Jika ada file yang diupload
+    if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const fileURL = URL.createObjectURL(file);
 
-const kategoriTitle = document.getElementById("kategoriTitle");
-const uploadForm = document.getElementById("uploadForm");
+        // Jika gambar
+        if (file.type.startsWith("image/")) {
+            result += `<p><strong>Gambar:</strong></p>
+                       <img src="${fileURL}" class="preview-img">`;
+        }
+        // Jika PDF
+        else if (file.type === "application/pdf") {
+            result += `<p><strong>PDF:</strong></p>
+                       <a href="${fileURL}" target="_blank">Lihat PDF</a>`;
+        }
+    }
 
-const fileInput = document.getElementById("fileInput");
-const linkInput = documen
+    // Jika ada link
+    if (link !== "") {
+        result += `<p><strong>Link:</strong> <a target="_blank" href="${link}">${link}</a></p>`;
+    }
+
+    // Tampilkan karya
+    output.innerHTML = result;
+    alert("Karya berhasil disimpan!");
+}
+
+function saveFeedback(skill) {
+    const feedback = document.getElementById("fb-" + skill).value;
+    const output = document.getElementById(skill + "-fb-output");
+
+    output.innerHTML = `<p><strong>Feedback guru:</strong> ${feedback}</p>`;
+    alert("Feedback berhasil disimpan!");
+}
