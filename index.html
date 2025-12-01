@@ -3,27 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Digital Siswa SD</title>
+    <title>Portofolio Digital - Bahasa Indonesia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="hero">
-    <img src="img/header.png" class="hero-img">
-    <h1>Selamat Datang di Portofolio Digital</h1>
-    <p>Mata Pelajaran Bahasa Indonesia</p>
+    <h1>Selamat Datang di Portofolio Digital Bahasa Indonesia</h1>
 </header>
 
-<section class="card-list">
-    <h2>Daftar Siswa</h2>
-    <div class="grid">
-        <!-- Tambah nama siswa -->
-        <a class="card" href="siswa.html?nama=Ayu">Ayu</a>
-        <a class="card" href="siswa.html?nama=Budi">Budi</a>
-        <a class="card" href="siswa.html?nama=Citra">Citra</a>
-        <a class="card" href="siswa.html?nama=Dedi">Dedi</a>
-    </div>
+<section class="guru-box">
+    <h2>Identitas Guru</h2>
+    <p><strong>Nama Guru:</strong> Ibu ________</p>
+    <p><strong>Mata Pelajaran:</strong> Bahasa Indonesia</p>
+    <p><strong>Kelas:</strong> ___ SD</p>
 </section>
 
+<section class="rubrik-section">
+    <h2>Rubrik Penilaian</h2>
+
+    <!-- Guru upload file rubrik -->
+    <input type="file" id="rubrikFile" accept="application/pdf">
+    <button onclick="uploadRubrik()">Unggah Rubrik</button>
+
+    <div id="rubrikOutput" class="rubrik-file-box"></div>
+</section>
+
+<section class="daftar-siswa">
+    <h2>Daftar Siswa</h2>
+    <ul>
+        <li><a href="siswa.html?nama=Budi&kode=bd92k">Budi</a></li>
+        <li><a href="siswa.html?nama=Ani&kode=an23r">Ani</a></li>
+        <li><a href="siswa.html?nama=Dito&kode=dt55p">Dito</a></li>
+    </ul>
+</section>
+
+<script src="script.js"></script>
 </body>
 </html>
